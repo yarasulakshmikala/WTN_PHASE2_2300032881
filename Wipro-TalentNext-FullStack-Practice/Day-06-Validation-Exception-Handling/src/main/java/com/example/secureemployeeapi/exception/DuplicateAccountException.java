@@ -1,0 +1,8 @@
+package com.example.secureemployeeapi.exception;
+
+public class DuplicateAccountException extends RuntimeException {
+
+    public DuplicateAccountException(String message) {
+        super(message);
+    }
+}

@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "Employee and Department Microservices",
+    "description": "Exercise Department Service first, then use its departmentId in Employee Service requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "departmentBaseUrl", "value": "http://localhost:8081" },
+    { "key": "employeeBaseUrl", "value": "http://localhost:8082" },
+    { "key": "departmentId", "value": "1" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Department Service",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"departmentName\": \"Engineering\",\n  \"departmentCode\": \"ENG\",\n  \"location\": \"Chennai\"\n}" },
+            "url": "{{departmentBaseUrl}}/api/departments"
+          }
+        },
+        { "name": "List departments", "request": { "method": "GET", "url": "{{departmentBaseUrl}}/api/departments" } },
+        { "name": "Get department", "request": { "method": "GET", "url": "{{departmentBaseUrl}}/api/departments/{{departmentId}}" } },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"departmentName\": \"Engineering\",\n  \"departmentCode\": \"ENG\",\n  \"location\": \"Bengaluru\"\n}" },
+            "url": "{{departmentBaseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        { "name": "Delete department", "request": { "method": "DELETE", "url": "{{departmentBaseUrl}}/api/departments/{{departmentId}}" } }
+      ]
+    },
+    {
+      "name": "Employee Service",
+      "item": [
+        {
+          "name": "Create employee (validates department over HTTP)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"departmentId\": {{departmentId}},\n  \"designation\": \"Developer\",\n  \"salary\": 85000\n}" },
+            "url": "{{employeeBaseUrl}}/api/employees"
+          }
+        },
+        { "name": "List employees", "request": { "method": "GET", "url": "{{employeeBaseUrl}}/api/employees" } },
+        { "name": "Get employee", "request": { "method": "GET", "url": "{{employeeBaseUrl}}/api/employees/{{employeeId}}" } },
+        {
+          "name": "Update employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"departmentId\": {{departmentId}},\n  \"designation\": \"Senior Developer\",\n  \"salary\": 95000\n}" },
+            "url": "{{employeeBaseUrl}}/api/employees/{{employeeId}}"
+          }
+        },
+        { "name": "Employees by department", "request": { "method": "GET", "url": "{{employeeBaseUrl}}/api/employees/department/{{departmentId}}" } },
+        { "name": "Employee with department details (service-to-service request)", "request": { "method": "GET", "url": "{{employeeBaseUrl}}/api/employees/{{employeeId}}/details" } },
+        { "name": "Unknown employee (404)", "request": { "method": "GET", "url": "{{employeeBaseUrl}}/api/employees/999999" } },
+        {
+          "name": "Invalid department reference (404 from Department Service)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Invalid Department Example\",\n  \"email\": \"invalid-dept@example.com\",\n  \"departmentId\": 999999,\n  \"designation\": \"Tester\",\n  \"salary\": 70000\n}" },
+            "url": "{{employeeBaseUrl}}/api/employees"
+          }
+        },
+        { "name": "Delete employee", "request": { "method": "DELETE", "url": "{{employeeBaseUrl}}/api/employees/{{employeeId}}" } }
+      ]
+    }
+  ]
+}

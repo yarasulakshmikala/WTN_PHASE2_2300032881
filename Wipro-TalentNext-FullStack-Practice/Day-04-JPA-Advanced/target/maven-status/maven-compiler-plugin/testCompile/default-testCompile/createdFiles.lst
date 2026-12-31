@@ -1,0 +1,5 @@
+com\example\collegeenrollment\controller\StudentControllerTest.class
+com\example\collegeenrollment\service\DepartmentServiceTest.class
+com\example\collegeenrollment\service\StudentServiceTest.class
+com\example\collegeenrollment\repository\JpaRelationshipsTest.class
+com\example\collegeenrollment\service\CourseServiceTest.class

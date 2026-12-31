@@ -1,0 +1,62 @@
+{
+  "info": {
+    "_postman_id": "bd0f7309-66d0-41c5-86aa-f8f91a19eff4",
+    "name": "Employee Management OpenAPI",
+    "description": "CRUD, department/designation/name/salary searches, paging, sorting, validation, and not-found examples.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8087" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Software Engineer\",\n  \"salary\": 92000.00\n}"
+        },
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('employeeId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "Get all employees (page and sort)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/employees?page=0&size=5&sortBy=name&direction=asc" }
+    },
+    { "name": "Get employee by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/{{employeeId}}" } },
+    {
+      "name": "Update employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"Platform\",\n  \"designation\": \"Senior Software Engineer\",\n  \"salary\": 99000.00\n}"
+        },
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      }
+    },
+    { "name": "Search by department", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/department/Engineering?page=0&size=10&sortBy=name&direction=asc" } },
+    { "name": "Search by designation", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/designation/Software%20Engineer?page=0&size=10" } },
+    { "name": "Search by partial name", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/search?name=Asha&page=0&size=10&sortBy=name&direction=asc" } },
+    { "name": "Search by salary range", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/salary-range?min=50000&max=100000&page=0&size=10&sortBy=salary&direction=desc" } },
+    {
+      "name": "Invalid employee request (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"\",\"email\":\"not-an-email\",\"department\":\"\",\"designation\":\"\",\"salary\":0}" },
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    { "name": "Employee not found (404)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/999999" } },
+    { "name": "Invalid pagination (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees?page=-1" } },
+    { "name": "Invalid sort field (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees?sortBy=unknown" } },
+    { "name": "Invalid salary bounds (400)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/salary-range?min=100000&max=50000" } },
+    { "name": "Delete employee", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/employees/{{employeeId}}" } }
+  ]
+}

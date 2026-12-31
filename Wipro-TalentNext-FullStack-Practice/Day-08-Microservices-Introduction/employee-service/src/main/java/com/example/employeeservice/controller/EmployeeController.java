@@ -1,0 +1,69 @@
+package com.example.employeeservice.controller;
+
+import com.example.employeeservice.dto.EmployeeDetailsResponse;
+import com.example.employeeservice.dto.EmployeeRequest;
+import com.example.employeeservice.dto.EmployeeResponse;
+import com.example.employeeservice.service.EmployeeService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/employees")
+@Tag(name = "Employees", description = "Manage employees and read department data over HTTP.")
+public class EmployeeController {
+    private final EmployeeService service;
+
+    public EmployeeController(EmployeeService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Create employee", description = "Validates the department with Department Service before saving.")
+    public EmployeeResponse create(@Valid @RequestBody EmployeeRequest request) {
+        return service.create(request);
+    }
+
+    @GetMapping
+    @Operation(summary = "List employees")
+    public List<EmployeeResponse> findAll() {
+        return service.findAll();
+    }
+
+    @GetMapping("/{id}")
+    @Operation(summary = "Get employee by ID")
+    public EmployeeResponse findById(@PathVariable Long id) {
+        return service.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    @Operation(summary = "Update employee", description = "Validates the employee's department before updating.")
+    public EmployeeResponse update(@PathVariable Long id, @Valid @RequestBody EmployeeRequest request) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Delete employee")
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+
+    @GetMapping("/department/{departmentId}")
+    @Operation(summary = "List employees by department ID")
+    public List<EmployeeResponse> findByDepartment(@PathVariable Long departmentId) {
+        return service.findByDepartmentId(departmentId);
+    }
+
+    @GetMapping("/{id}/details")
+    @Operation(summary = "Get employee and department details",
+            description = "Combines local employee data with a live HTTP request to Department Service.")
+    public EmployeeDetailsResponse findDetails(@PathVariable Long id) {
+        return service.findDetails(id);
+    }
+}

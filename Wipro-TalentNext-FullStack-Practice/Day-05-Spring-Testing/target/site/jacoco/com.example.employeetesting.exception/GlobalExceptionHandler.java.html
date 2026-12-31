@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">employee-testing</a> &gt; <a href="index.source.html" class="el_package">com.example.employeetesting.exception</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package com.example.employeetesting.exception;
+
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
+@RestControllerAdvice
+<span class="fc" id="L16">public class GlobalExceptionHandler {</span>
+
+    @ExceptionHandler(EmployeeNotFoundException.class)
+    public ResponseEntity&lt;ApiError&gt; handleNotFound(EmployeeNotFoundException exception) {
+<span class="fc" id="L20">        return error(HttpStatus.NOT_FOUND, exception.getMessage(), Map.of());</span>
+    }
+
+    @ExceptionHandler(DuplicateEmailException.class)
+    public ResponseEntity&lt;ApiError&gt; handleDuplicateEmail(DuplicateEmailException exception) {
+<span class="fc" id="L25">        return error(HttpStatus.CONFLICT, exception.getMessage(), Map.of());</span>
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity&lt;ApiError&gt; handleDatabaseConflict(DataIntegrityViolationException exception) {
+<span class="nc" id="L30">        return error(HttpStatus.CONFLICT, &quot;The employee data conflicts with an existing record&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity&lt;ApiError&gt; handleValidation(MethodArgumentNotValidException exception) {
+<span class="fc" id="L35">        Map&lt;String, String&gt; fieldErrors = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L36">        exception.getBindingResult().getFieldErrors().forEach(fieldError -&gt;</span>
+<span class="fc" id="L37">                fieldErrors.putIfAbsent(fieldError.getField(), fieldError.getDefaultMessage()));</span>
+<span class="fc" id="L38">        return error(HttpStatus.BAD_REQUEST, &quot;Request validation failed&quot;, fieldErrors);</span>
+    }
+
+    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    public ResponseEntity&lt;ApiError&gt; handleMalformedRequest(Exception exception) {
+<span class="nc" id="L43">        return error(HttpStatus.BAD_REQUEST, &quot;Request contains a missing or invalid value&quot;, Map.of());</span>
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity&lt;ApiError&gt; handleInvalidQuery(IllegalArgumentException exception) {
+<span class="nc" id="L48">        return error(HttpStatus.BAD_REQUEST, exception.getMessage(), Map.of());</span>
+    }
+
+    private ResponseEntity&lt;ApiError&gt; error(
+            HttpStatus status, String message, Map&lt;String, String&gt; fieldErrors) {
+<span class="fc" id="L53">        ApiError body = new ApiError(</span>
+<span class="fc" id="L54">                Instant.now(), status.value(), status.getReasonPhrase(), message, fieldErrors);</span>
+<span class="fc" id="L55">        return ResponseEntity.status(status).body(body);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

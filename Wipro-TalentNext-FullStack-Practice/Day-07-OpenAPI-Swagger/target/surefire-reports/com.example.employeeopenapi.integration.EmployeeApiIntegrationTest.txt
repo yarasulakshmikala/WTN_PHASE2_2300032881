@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.employeeopenapi.integration.EmployeeApiIntegrationTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.43 s -- in com.example.employeeopenapi.integration.EmployeeApiIntegrationTest

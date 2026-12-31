@@ -1,0 +1,4 @@
+com\example\employeetesting\integration\EmployeeApiIntegrationTest.class
+com\example\employeetesting\service\EmployeeServiceTest.class
+com\example\employeetesting\controller\EmployeeControllerTest.class
+com\example\employeetesting\repository\EmployeeRepositoryTest.class

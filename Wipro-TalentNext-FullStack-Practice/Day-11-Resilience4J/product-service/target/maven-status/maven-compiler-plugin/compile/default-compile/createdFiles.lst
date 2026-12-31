@@ -1,0 +1,7 @@
+com\wipro\talentnext\product\ProductRepository.class
+com\wipro\talentnext\product\ProductController.class
+com\wipro\talentnext\product\ProductServiceApplication.class
+com\wipro\talentnext\product\ResourceNotFoundException.class
+com\wipro\talentnext\product\ApiExceptionHandler.class
+com\wipro\talentnext\product\ProductRequest.class
+com\wipro\talentnext\product\Product.class

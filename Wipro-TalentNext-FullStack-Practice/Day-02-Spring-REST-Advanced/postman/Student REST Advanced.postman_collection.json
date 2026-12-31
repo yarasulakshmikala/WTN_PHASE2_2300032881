@@ -1,0 +1,134 @@
+{
+  "info": {
+    "_postman_id": "748905f6-ec40-4bdb-9064-88079d2827e3",
+    "name": "Student REST Advanced",
+    "description": "Supplementary Day 02 student REST API CRUD, pagination, sorting, search, filters, and error examples.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Lakshmi Rao\",\n  \"department\": \"CSE\",\n  \"email\": \"lakshmi@example.com\",\n  \"marks\": 89.5\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Get all students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students"
+      }
+    },
+    {
+      "name": "Get student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Lakshmi Rao\",\n  \"department\": \"CSE\",\n  \"email\": \"lakshmi@example.com\",\n  \"marks\": 93\n}"
+        },
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?page=0&size=5"
+      }
+    },
+    {
+      "name": "Sorting by marks descending",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students?sortBy=marks&direction=desc"
+      }
+    },
+    {
+      "name": "Search by partial name",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/search?name=Lakshmi"
+      }
+    },
+    {
+      "name": "Department filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/department/CSE"
+      }
+    },
+    {
+      "name": "Marks filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/marks?min=60&max=90"
+      }
+    },
+    {
+      "name": "Invalid ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/999999"
+      }
+    },
+    {
+      "name": "Invalid request body",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"CSE\",\n  \"email\": \"not-an-email\",\n  \"marks\": 120\n}"
+        },
+        "url": "{{baseUrl}}/students"
+      }
+    }
+  ]
+}

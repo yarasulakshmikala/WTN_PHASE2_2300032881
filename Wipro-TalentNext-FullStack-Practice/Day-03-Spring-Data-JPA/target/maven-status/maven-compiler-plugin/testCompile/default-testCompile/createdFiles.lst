@@ -1,0 +1,3 @@
+com\example\studentdatajpa\repository\StudentRepositoryTest.class
+com\example\studentdatajpa\service\StudentServiceTest.class
+com\example\studentdatajpa\controller\StudentControllerTest.class

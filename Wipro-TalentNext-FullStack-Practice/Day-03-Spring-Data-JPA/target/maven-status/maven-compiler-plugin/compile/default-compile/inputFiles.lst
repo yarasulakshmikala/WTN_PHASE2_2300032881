@@ -1,0 +1,12 @@
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\controller\StudentController.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\dto\PageResponse.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\dto\StudentRequest.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\dto\StudentResponse.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\entity\Student.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\exception\ApiError.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\exception\DuplicateEmailException.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\exception\GlobalExceptionHandler.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\exception\StudentNotFoundException.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\repository\StudentRepository.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\service\StudentService.java
+D:\Wipro-TalentNext-FullStack-Practice\Day-03-Spring-Data-JPA\src\main\java\com\example\studentdatajpa\StudentDataJpaApplication.java

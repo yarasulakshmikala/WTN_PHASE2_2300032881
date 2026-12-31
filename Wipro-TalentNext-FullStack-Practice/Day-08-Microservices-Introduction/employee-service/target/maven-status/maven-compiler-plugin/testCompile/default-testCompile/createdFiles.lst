@@ -1,0 +1,4 @@
+com\example\employeeservice\controller\EmployeeApiTest.class
+com\example\employeeservice\client\DepartmentClientTest.class
+com\example\employeeservice\repository\EmployeeRepositoryTest.class
+com\example\employeeservice\service\EmployeeServiceTest.class

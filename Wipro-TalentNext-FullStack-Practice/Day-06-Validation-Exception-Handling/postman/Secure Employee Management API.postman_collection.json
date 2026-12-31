@@ -1,0 +1,157 @@
+{
+  "info": {
+    "_postman_id": "d2314d11-7975-4e8d-a9a8-07be0f62d172",
+    "name": "Secure Employee Management API",
+    "description": "Register/login, JWT-protected employee reads, ADMIN CRUD, and authorization failure examples.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8086" },
+    { "key": "userToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Register USER",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"asha\",\"email\":\"asha@example.com\",\"password\":\"UserPass123!\"}" },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Register duplicate account (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"asha\",\"email\":\"asha@example.com\",\"password\":\"UserPass123!\"}" },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "Login as USER (saves userToken)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"asha\",\"password\":\"UserPass123!\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('userToken', pm.response.json().token);"] } }]
+    },
+    {
+      "name": "Invalid login (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"asha\",\"password\":\"wrong-password\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    { "name": "No token (401)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees" } },
+    {
+      "name": "Invalid JWT (401)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer not.a.jwt" }],
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    {
+      "name": "USER reads employee by ID",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      }
+    },
+    {
+      "name": "USER cannot list all employees (403)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    {
+      "name": "USER cannot create employee (403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{userToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"department\":\"IT\",\"salary\":80000,\"designation\":\"Engineer\"}" },
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    {
+      "name": "Login as ADMIN (after promoting account; saves adminToken)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"username\":\"admin\",\"password\":\"AdminPass123!\"}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('adminToken', pm.response.json().token);"] } }]
+    },
+    {
+      "name": "ADMIN list employees",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    {
+      "name": "ADMIN create employee (saves employeeId)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"department\":\"IT\",\"salary\":80000,\"designation\":\"Engineer\"}" },
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('employeeId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "ADMIN update employee",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{adminToken}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\"name\":\"Sam Lee\",\"email\":\"sam@example.com\",\"department\":\"Platform\",\"salary\":90000,\"designation\":\"Senior Engineer\"}" },
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      }
+    },
+    {
+      "name": "Search by department (USER or ADMIN)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+        "url": "{{baseUrl}}/api/employees/department/Platform"
+      }
+    },
+    {
+      "name": "Search by designation (USER or ADMIN)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{userToken}}" }],
+        "url": "{{baseUrl}}/api/employees/designation/Senior%20Engineer"
+      }
+    },
+    {
+      "name": "ADMIN delete employee",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      }
+    }
+  ]
+}

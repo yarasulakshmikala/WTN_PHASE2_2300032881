@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmployeeService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">employee-testing</a> &gt; <a href="index.source.html" class="el_package">com.example.employeetesting.service</a> &gt; <span class="el_source">EmployeeService.java</span></div><h1>EmployeeService.java</h1><pre class="source lang-java linenums">package com.example.employeetesting.service;
+
+import com.example.employeetesting.dto.EmployeeRequest;
+import com.example.employeetesting.dto.EmployeeResponse;
+import com.example.employeetesting.entity.Employee;
+import com.example.employeetesting.exception.DuplicateEmailException;
+import com.example.employeetesting.exception.EmployeeNotFoundException;
+import com.example.employeetesting.repository.EmployeeRepository;
+import java.math.BigDecimal;
+import java.util.List;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@Transactional
+public class EmployeeService {
+
+    private final EmployeeRepository employeeRepository;
+
+<span class="fc" id="L20">    public EmployeeService(EmployeeRepository employeeRepository) {</span>
+<span class="fc" id="L21">        this.employeeRepository = employeeRepository;</span>
+<span class="fc" id="L22">    }</span>
+
+    public EmployeeResponse create(EmployeeRequest request) {
+<span class="fc" id="L25">        ensureEmailAvailable(request.email(), null);</span>
+<span class="fc" id="L26">        return toResponse(employeeRepository.save(toEntity(request)));</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;EmployeeResponse&gt; findAll() {
+<span class="fc" id="L31">        return employeeRepository.findAll().stream().map(this::toResponse).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public EmployeeResponse findById(Long id) {
+<span class="fc" id="L36">        return toResponse(getEmployee(id));</span>
+    }
+
+    public EmployeeResponse update(Long id, EmployeeRequest request) {
+<span class="fc" id="L40">        Employee employee = getEmployee(id);</span>
+<span class="fc" id="L41">        ensureEmailAvailable(request.email(), id);</span>
+<span class="fc" id="L42">        employee.setName(request.name());</span>
+<span class="fc" id="L43">        employee.setEmail(request.email());</span>
+<span class="fc" id="L44">        employee.setDepartment(request.department());</span>
+<span class="fc" id="L45">        employee.setSalary(request.salary());</span>
+<span class="fc" id="L46">        employee.setDesignation(request.designation());</span>
+<span class="fc" id="L47">        return toResponse(employeeRepository.save(employee));</span>
+    }
+
+    public void delete(Long id) {
+<span class="fc" id="L51">        employeeRepository.delete(getEmployee(id));</span>
+<span class="fc" id="L52">    }</span>
+
+    @Transactional(readOnly = true)
+    public List&lt;EmployeeResponse&gt; findByDepartment(String department) {
+<span class="fc" id="L56">        return employeeRepository.findByDepartmentIgnoreCaseOrderByNameAsc(department)</span>
+<span class="fc" id="L57">                .stream().map(this::toResponse).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;EmployeeResponse&gt; findByDesignation(String designation) {
+<span class="fc" id="L62">        return employeeRepository.findByDesignationIgnoreCaseOrderByNameAsc(designation)</span>
+<span class="fc" id="L63">                .stream().map(this::toResponse).toList();</span>
+    }
+
+    @Transactional(readOnly = true)
+    public List&lt;EmployeeResponse&gt; findEarningAbove(BigDecimal salary) {
+<span class="fc" id="L68">        return employeeRepository.findBySalaryGreaterThanOrderBySalaryDesc(salary)</span>
+<span class="fc" id="L69">                .stream().map(this::toResponse).toList();</span>
+    }
+
+    private Employee getEmployee(Long id) {
+<span class="fc" id="L73">        return employeeRepository.findById(id).orElseThrow(() -&gt; new EmployeeNotFoundException(id));</span>
+    }
+
+    private void ensureEmailAvailable(String email, Long currentId) {
+<span class="fc bfc" id="L77" title="All 2 branches covered.">        boolean used = currentId == null</span>
+<span class="fc" id="L78">                ? employeeRepository.existsByEmailIgnoreCase(email)</span>
+<span class="fc" id="L79">                : employeeRepository.existsByEmailIgnoreCaseAndIdNot(email, currentId);</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">        if (used) {</span>
+<span class="fc" id="L81">            throw new DuplicateEmailException(email);</span>
+        }
+<span class="fc" id="L83">    }</span>
+
+    private Employee toEntity(EmployeeRequest request) {
+<span class="fc" id="L86">        return new Employee(</span>
+<span class="fc" id="L87">                request.name(), request.email(), request.department(), request.salary(), request.designation());</span>
+    }
+
+    private EmployeeResponse toResponse(Employee employee) {
+<span class="fc" id="L91">        return new EmployeeResponse(</span>
+<span class="fc" id="L92">                employee.getId(),</span>
+<span class="fc" id="L93">                employee.getName(),</span>
+<span class="fc" id="L94">                employee.getEmail(),</span>
+<span class="fc" id="L95">                employee.getDepartment(),</span>
+<span class="fc" id="L96">                employee.getSalary(),</span>
+<span class="fc" id="L97">                employee.getDesignation());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

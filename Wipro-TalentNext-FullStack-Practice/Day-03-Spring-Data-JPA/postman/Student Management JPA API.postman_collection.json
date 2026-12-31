@@ -1,0 +1,87 @@
+{
+  "info": {
+    "_postman_id": "24d99a76-2c56-4d3e-9f2d-cd20c93c0303",
+    "name": "Student Management JPA API",
+    "description": "CRUD, derived finder methods, pagination, sorting, validation, and error responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8083" },
+    { "key": "studentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"CSE\",\n  \"marks\": 89.50\n}"
+        },
+        "url": "{{baseUrl}}/api/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('studentId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get students (page and sort)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/students?page=0&size=10&sortBy=name&direction=asc"
+      }
+    },
+    {
+      "name": "Get student by ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" }
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"IT\",\n  \"marks\": 92.00\n}"
+        },
+        "url": "{{baseUrl}}/api/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Find by department",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/department/CSE" }
+    },
+    {
+      "name": "Search name",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/search?name=Asha" }
+    },
+    {
+      "name": "Find marks greater than",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/students/marks/above?value=75" }
+    },
+    {
+      "name": "Validation error example",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\",\n  \"department\": \"CSE\",\n  \"marks\": 150\n}" },
+        "url": "{{baseUrl}}/api/students"
+      }
+    },
+    {
+      "name": "Delete student",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}" }
+    }
+  ]
+}

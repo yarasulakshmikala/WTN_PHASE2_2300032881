@@ -1,0 +1,6 @@
+com\example\secureemployeeapi\repository\UserRepositoryTest.class
+com\example\secureemployeeapi\service\EmployeeServiceTest.class
+com\example\secureemployeeapi\integration\SecurityApiIntegrationTest.class
+com\example\secureemployeeapi\service\AuthServiceTest.class
+com\example\secureemployeeapi\security\JwtServiceTest.class
+com\example\secureemployeeapi\repository\EmployeeRepositoryTest.class

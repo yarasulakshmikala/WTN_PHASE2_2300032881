@@ -1,0 +1,87 @@
+{
+  "info": {
+    "_postman_id": "bc10a141-08e1-4cd7-91f7-a8c0eb424e11",
+    "name": "Day 11 - Resilience4j Microservices",
+    "description": "Product and Order APIs, including success, validation, downstream-not-found and safe local resilience demonstration scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "productBaseUrl", "value": "http://localhost:8081" },
+    { "key": "orderBaseUrl", "value": "http://localhost:8082" },
+    { "key": "productId", "value": "1" },
+    { "key": "orderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Create product",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('productId', pm.response.json().id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Keyboard\",\n  \"description\": \"Mechanical keyboard\",\n  \"price\": 79.99,\n  \"stock\": 10\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{productBaseUrl}}/api/products"
+          }
+        },
+        { "name": "List products", "request": { "method": "GET", "url": "{{productBaseUrl}}/api/products" } },
+        { "name": "Get product by ID", "request": { "method": "GET", "url": "{{productBaseUrl}}/api/products/{{productId}}" } },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Keyboard Pro\",\n  \"description\": \"Updated mechanical keyboard\",\n  \"price\": 89.99,\n  \"stock\": 8\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{productBaseUrl}}/api/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Place order (success)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["if (pm.response.code === 201) { pm.collectionVariables.set('orderId', pm.response.json().id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": {{productId}},\n  \"quantity\": 2\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{orderBaseUrl}}/api/orders"
+          }
+        },
+        { "name": "List orders", "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders" } },
+        { "name": "Get order by ID", "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/{{orderId}}" } },
+        { "name": "Orders by product", "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/product/{{productId}}" } },
+        { "name": "Resilience status", "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/resilience-status" } },
+        {
+          "name": "Invalid order (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": 0,\n  \"quantity\": -1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{orderBaseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Missing product (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": 999999,\n  \"quantity\": 1\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{orderBaseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Controlled fallback demo (enable resilience.demo.enabled=true first)",
+          "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/demo/fallback" }
+        }
+      ]
+    },
+    {
+      "name": "Cleanup (run only after order scenarios)",
+      "request": { "method": "DELETE", "url": "{{productBaseUrl}}/api/products/{{productId}}" }
+    }
+  ]
+}

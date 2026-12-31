@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EmployeeController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">employee-testing</a> &gt; <a href="index.source.html" class="el_package">com.example.employeetesting.controller</a> &gt; <span class="el_source">EmployeeController.java</span></div><h1>EmployeeController.java</h1><pre class="source lang-java linenums">package com.example.employeetesting.controller;
+
+import com.example.employeetesting.dto.EmployeeRequest;
+import com.example.employeetesting.dto.EmployeeResponse;
+import com.example.employeetesting.service.EmployeeService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.math.BigDecimal;
+import java.net.URI;
+import java.util.List;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(&quot;/api/employees&quot;)
+@Tag(name = &quot;Employees&quot;, description = &quot;Employee CRUD and search APIs&quot;)
+public class EmployeeController {
+
+    private final EmployeeService employeeService;
+
+<span class="fc" id="L32">    public EmployeeController(EmployeeService employeeService) {</span>
+<span class="fc" id="L33">        this.employeeService = employeeService;</span>
+<span class="fc" id="L34">    }</span>
+
+    @PostMapping
+    @Operation(summary = &quot;Create an employee&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;201&quot;, description = &quot;Employee created&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Invalid employee details&quot;),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Email already exists&quot;)
+    })
+    public ResponseEntity&lt;EmployeeResponse&gt; create(@Valid @RequestBody EmployeeRequest request) {
+<span class="fc" id="L44">        EmployeeResponse created = employeeService.create(request);</span>
+<span class="fc" id="L45">        return ResponseEntity.created(URI.create(&quot;/api/employees/&quot; + created.id())).body(created);</span>
+    }
+
+    @GetMapping
+    @Operation(summary = &quot;List all employees&quot;)
+    public List&lt;EmployeeResponse&gt; findAll() {
+<span class="fc" id="L51">        return employeeService.findAll();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    @Operation(summary = &quot;Find an employee by ID&quot;)
+    @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Employee not found&quot;)
+    public EmployeeResponse findById(@PathVariable Long id) {
+<span class="fc" id="L58">        return employeeService.findById(id);</span>
+    }
+
+    @PutMapping(&quot;/{id}&quot;)
+    @Operation(summary = &quot;Replace an employee's details&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;200&quot;, description = &quot;Employee updated&quot;),
+            @ApiResponse(responseCode = &quot;400&quot;, description = &quot;Invalid employee details&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Employee not found&quot;),
+            @ApiResponse(responseCode = &quot;409&quot;, description = &quot;Email already exists&quot;)
+    })
+    public EmployeeResponse update(@PathVariable Long id, @Valid @RequestBody EmployeeRequest request) {
+<span class="fc" id="L70">        return employeeService.update(id, request);</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    @Operation(summary = &quot;Delete an employee&quot;)
+    @ApiResponses({
+            @ApiResponse(responseCode = &quot;204&quot;, description = &quot;Employee deleted&quot;),
+            @ApiResponse(responseCode = &quot;404&quot;, description = &quot;Employee not found&quot;)
+    })
+    public ResponseEntity&lt;Void&gt; delete(@PathVariable Long id) {
+<span class="fc" id="L80">        employeeService.delete(id);</span>
+<span class="fc" id="L81">        return ResponseEntity.noContent().build();</span>
+    }
+
+    @GetMapping(&quot;/department/{department}&quot;)
+    @Operation(summary = &quot;Find employees by department (case-insensitive)&quot;)
+    public List&lt;EmployeeResponse&gt; findByDepartment(@PathVariable String department) {
+<span class="fc" id="L87">        return employeeService.findByDepartment(department);</span>
+    }
+
+    @GetMapping(&quot;/designation/{designation}&quot;)
+    @Operation(summary = &quot;Find employees by designation (case-insensitive)&quot;)
+    public List&lt;EmployeeResponse&gt; findByDesignation(@PathVariable String designation) {
+<span class="fc" id="L93">        return employeeService.findByDesignation(designation);</span>
+    }
+
+    @GetMapping(&quot;/salary/above&quot;)
+    @Operation(summary = &quot;Find employees earning more than the given salary&quot;)
+    public List&lt;EmployeeResponse&gt; findEarningAbove(@RequestParam BigDecimal value) {
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">        if (value.compareTo(BigDecimal.ZERO) &lt; 0) {</span>
+<span class="nc" id="L100">            throw new IllegalArgumentException(&quot;Salary threshold cannot be negative&quot;);</span>
+        }
+<span class="fc" id="L102">        return employeeService.findEarningAbove(value);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

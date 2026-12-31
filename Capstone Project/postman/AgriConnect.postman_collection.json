@@ -1,0 +1,121 @@
+{
+  "info": {
+    "name": "AgriConnect Marketplace API",
+    "description": "Complete Postman collection for the Agriculture Marketplace Platform (Spring Boot REST API v1). Demo password: Password@123",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "paymentId", "value": "1" },
+    { "key": "sellerOrderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Buyer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"buyer@agriconnect.com\",\n  \"password\": \"Password@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Farmer)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"farmer1@agriconnect.com\",\n  \"password\": \"Password@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@agriconnect.com\",\n  \"password\": \"Password@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Get Current User (/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Marketplace & Products",
+      "item": [
+        { "name": "List Categories", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "Search Products", "request": { "method": "GET", "url": "{{baseUrl}}/products?sortBy=newest&page=0&size=12" } },
+        { "name": "Product Details", "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" } },
+        { "name": "Related Products", "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}/related" } },
+        { "name": "Public Farmer Directory", "request": { "method": "GET", "url": "{{baseUrl}}/farmers" } }
+      ]
+    },
+    {
+      "name": "Cart & Orders (Buyer)",
+      "item": [
+        { "name": "Get Cart", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/cart" } },
+        {
+          "name": "Add Item to Cart",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": 1,\n  \"quantity\": 2\n}" },
+            "url": "{{baseUrl}}/cart/items"
+          }
+        },
+        {
+          "name": "Checkout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"addressId\": 1,\n  \"paymentMethod\": \"ONLINE_SIMULATED\",\n  \"notes\": \"Please pack fresh\"\n}" },
+            "url": "{{baseUrl}}/orders/checkout"
+          }
+        },
+        { "name": "My Orders", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/orders/my" } }
+      ]
+    },
+    {
+      "name": "Payments (Simulated)",
+      "item": [
+        { "name": "Order Payments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/payments/orders/{{orderId}}" } },
+        {
+          "name": "Verify Simulated Payment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"simulateSuccess\": true\n}" },
+            "url": "{{baseUrl}}/payments/{{paymentId}}/verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Market Prices & Admin",
+      "item": [
+        { "name": "List Market Prices (Sample)", "request": { "method": "GET", "url": "{{baseUrl}}/market-prices" } },
+        { "name": "Market Price Trends", "request": { "method": "GET", "url": "{{baseUrl}}/market-prices/trends?crop=Tomato" } },
+        { "name": "Admin Dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/admin/dashboard" } }
+      ]
+    }
+  ]
+}

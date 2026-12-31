@@ -1,0 +1,12 @@
+com\example\studentdatajpa\exception\GlobalExceptionHandler.class
+com\example\studentdatajpa\dto\StudentRequest.class
+com\example\studentdatajpa\dto\PageResponse.class
+com\example\studentdatajpa\controller\StudentController.class
+com\example\studentdatajpa\dto\StudentResponse.class
+com\example\studentdatajpa\exception\DuplicateEmailException.class
+com\example\studentdatajpa\exception\StudentNotFoundException.class
+com\example\studentdatajpa\entity\Student.class
+com\example\studentdatajpa\service\StudentService.class
+com\example\studentdatajpa\StudentDataJpaApplication.class
+com\example\studentdatajpa\exception\ApiError.class
+com\example\studentdatajpa\repository\StudentRepository.class

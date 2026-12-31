@@ -1,0 +1,12 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+employee-testing,com.example.employeetesting.dto,EmployeeResponse,0,21,0,0,0,1,0,1,0,1
+employee-testing,com.example.employeetesting.dto,EmployeeRequest,0,18,0,0,0,1,0,1,0,1
+employee-testing,com.example.employeetesting.exception,ApiError,0,18,0,0,0,1,0,1,0,1
+employee-testing,com.example.employeetesting.exception,GlobalExceptionHandler,19,57,0,0,3,10,3,6,3,6
+employee-testing,com.example.employeetesting.exception,DuplicateEmailException,0,5,0,0,0,2,0,1,0,1
+employee-testing,com.example.employeetesting.exception,EmployeeNotFoundException,0,5,0,0,0,2,0,1,0,1
+employee-testing,com.example.employeetesting.entity,Employee,0,63,0,0,0,27,0,14,0,14
+employee-testing,com.example.employeetesting.config,OpenApiConfig,0,17,0,0,0,5,0,2,0,2
+employee-testing,com.example.employeetesting,EmployeeTestingApplication,5,3,0,0,2,1,1,1,1,1
+employee-testing,com.example.employeetesting.service,EmployeeService,0,175,0,4,0,39,0,16,0,14
+employee-testing,com.example.employeetesting.controller,EmployeeController,5,60,1,1,1,14,1,9,0,9

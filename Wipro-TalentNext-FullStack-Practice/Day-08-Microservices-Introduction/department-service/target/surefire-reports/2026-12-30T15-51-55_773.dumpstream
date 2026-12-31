@@ -1,0 +1,5 @@
+# Created at 2026-12-30T15:51:56.260
+Boot Manifest-JAR contains absolute paths in classpath 'D:\Wipro-TalentNext-FullStack-Practice\Day-08-Microservices-Introduction\department-service\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

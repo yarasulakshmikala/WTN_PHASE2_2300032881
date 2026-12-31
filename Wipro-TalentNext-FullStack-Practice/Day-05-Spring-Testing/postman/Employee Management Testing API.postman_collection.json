@@ -1,0 +1,67 @@
+{
+  "info": {
+    "_postman_id": "71d0d315-d8dd-4f97-bf56-9cd004ba5af8",
+    "name": "Employee Management Testing API",
+    "description": "CRUD, department/designation searches, salary filter, validation, and error response examples.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8085" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Create employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"Engineering\",\n  \"salary\": 92000.00,\n  \"designation\": \"Developer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/employees"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('employeeId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    { "name": "Get all employees", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees" } },
+    { "name": "Get employee by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/{{employeeId}}" } },
+    {
+      "name": "Update employee",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"department\": \"Platform\",\n  \"salary\": 99000.00,\n  \"designation\": \"Senior Developer\"\n}"
+        },
+        "url": "{{baseUrl}}/api/employees/{{employeeId}}"
+      }
+    },
+    { "name": "Find by department", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/department/Engineering" } },
+    { "name": "Find by designation", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/designation/Developer" } },
+    { "name": "Find salary above threshold", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/salary/above?value=80000" } },
+    {
+      "name": "Invalid employee (400 example)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"name\":\"\",\"email\":\"not-an-email\",\"department\":\"Engineering\",\"salary\":-5,\"designation\":\"\"}" },
+        "url": "{{baseUrl}}/api/employees"
+      }
+    },
+    { "name": "Missing employee (404 example)", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/999999" } },
+    { "name": "Delete employee", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/employees/{{employeeId}}" } }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Day 10 API Gateway",
+    "description": "Call Day 09 Department and Employee APIs through the Day 10 Gateway.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayBaseUrl", "value": "http://localhost:8080" },
+    { "key": "departmentId", "value": "1" },
+    { "key": "employeeId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Gateway health",
+      "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/actuator/health" }
+    },
+    {
+      "name": "Departments through Gateway",
+      "item": [
+        {
+          "name": "Create department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Engineering\",\n  \"description\": \"Builds and maintains products\"\n}" },
+            "url": "{{gatewayBaseUrl}}/api/departments"
+          }
+        },
+        { "name": "List departments", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/departments" } },
+        { "name": "Get department by ID", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/departments/{{departmentId}}" } },
+        {
+          "name": "Update department",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Engineering\",\n  \"description\": \"Builds cloud products\"\n}" },
+            "url": "{{gatewayBaseUrl}}/api/departments/{{departmentId}}"
+          }
+        },
+        { "name": "Delete department", "request": { "method": "DELETE", "url": "{{gatewayBaseUrl}}/api/departments/{{departmentId}}" } },
+        {
+          "name": "Invalid department request (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"description\": \"\"\n}" },
+            "url": "{{gatewayBaseUrl}}/api/departments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees through Gateway",
+      "item": [
+        {
+          "name": "Create employee",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"designation\": \"Developer\",\n  \"salary\": 85000,\n  \"departmentId\": {{departmentId}}\n}" },
+            "url": "{{gatewayBaseUrl}}/api/employees"
+          }
+        },
+        { "name": "List employees", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/employees" } },
+        { "name": "Get employee by ID", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/employees/{{employeeId}}" } },
+        {
+          "name": "Update employee",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"designation\": \"Senior Developer\",\n  \"salary\": 95000,\n  \"departmentId\": {{departmentId}}\n}" },
+            "url": "{{gatewayBaseUrl}}/api/employees/{{employeeId}}"
+          }
+        },
+        { "name": "Employees by department", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/employees/department/{{departmentId}}" } },
+        { "name": "Employee and department details", "request": { "method": "GET", "url": "{{gatewayBaseUrl}}/api/employees/{{employeeId}}/details" } },
+        { "name": "Delete employee", "request": { "method": "DELETE", "url": "{{gatewayBaseUrl}}/api/employees/{{employeeId}}" } },
+        {
+          "name": "Invalid employee request (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"invalid-email\",\n  \"designation\": \"Developer\",\n  \"salary\": -10,\n  \"departmentId\": 1\n}" },
+            "url": "{{gatewayBaseUrl}}/api/employees"
+          }
+        },
+        {
+          "name": "Employee with missing department (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Unknown Department Example\",\n  \"email\": \"unknown-department@example.com\",\n  \"designation\": \"Tester\",\n  \"salary\": 70000,\n  \"departmentId\": 999999\n}" },
+            "url": "{{gatewayBaseUrl}}/api/employees"
+          }
+        }
+      ]
+    }
+  ]
+}
