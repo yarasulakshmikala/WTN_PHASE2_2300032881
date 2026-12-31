@@ -1,0 +1,12 @@
+{
+  "name": "day-20-node-student-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "example:modules": "node examples/modules.js",
+    "example:buffers": "node examples/buffers.js",
+    "example:streams": "node examples/streams.js",
+    "example:filesystem": "node examples/filesystem.js"
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": 101,
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@example.edu",
+    "department": "Computer Science",
+    "phone": "555-0101"
+  },
+  {
+    "id": 102,
+    "name": "Diya Reddy",
+    "email": "diya.reddy@example.edu",
+    "department": "Information Technology",
+    "phone": "555-0102"
+  },
+  {
+    "id": 103,
+    "name": "Kabir Nair",
+    "email": "kabir.nair@example.edu",
+    "department": "Electronics",
+    "phone": "555-0103"
+  }
+]

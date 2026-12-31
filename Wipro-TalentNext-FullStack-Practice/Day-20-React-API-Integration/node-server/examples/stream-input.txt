@@ -1,0 +1,2 @@
+Readable streams process data in chunks instead of loading the entire source at once.
+This sample text flows into a writable file stream.
