@@ -1,0 +1,64 @@
+server:
+  port: ${SERVER_PORT:8083}
+spring:
+  application:
+    name: marks-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/marks_db?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: ${DB_USERNAME:talentnext_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      retries: 5
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        enable.idempotence: true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+app:
+  resilience:
+    client-timeout: ${DOWNSTREAM_TIMEOUT:2s}
+  kafka:
+    topics:
+      marks-recorded: marks-recorded
+resilience4j:
+  retry:
+    instances:
+      studentLookup:
+        max-attempts: ${DOWNSTREAM_RETRY_ATTEMPTS:3}
+        wait-duration: ${DOWNSTREAM_RETRY_WAIT:200ms}
+        ignore-exceptions:
+          - com.wipro.talentnext.marks.exception.RemoteResourceNotFoundException
+      courseLookup:
+        max-attempts: ${DOWNSTREAM_RETRY_ATTEMPTS:3}
+        wait-duration: ${DOWNSTREAM_RETRY_WAIT:200ms}
+        ignore-exceptions:
+          - com.wipro.talentnext.marks.exception.RemoteResourceNotFoundException
+  circuitbreaker:
+    instances:
+      studentLookup:
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+      courseLookup:
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

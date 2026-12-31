@@ -1,0 +1,16 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: genai-integration-service
+
+ai:
+  api-key: ${AI_API_KEY:}
+  base-url: ${AI_BASE_URL:https://api.openai.com/v1}
+  model: ${AI_MODEL:gpt-4o-mini}
+  timeout: ${AI_TIMEOUT:30s}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

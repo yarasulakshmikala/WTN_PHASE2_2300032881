@@ -1,0 +1,16 @@
+flowchart TD
+    Client[Client / Postman] --> Gateway[API Gateway :8080]
+    Gateway --> Eureka[Eureka Discovery :8761]
+    Eureka --> Students[Student Service :8081]
+    Eureka --> Courses[Course Service :8082]
+    Eureka --> Marks[Marks Service :8083]
+    Students --> StudentDB[(MySQL student_db)]
+    Courses --> CourseDB[(MySQL course_db)]
+    Marks --> MarksDB[(MySQL marks_db)]
+    Students -->|student-registered| Kafka[(Kafka)]
+    Courses -->|course-created, student-enrolled| Kafka
+    Marks -->|marks-recorded| Kafka
+    Kafka -->|student-registered, retries + DLT| Courses
+    Courses -->|Load-balanced REST + Circuit Breaker| Students
+    Marks -->|Load-balanced REST + Retry / Circuit Breaker| Students
+    Marks -->|Load-balanced REST + Retry / Circuit Breaker| Courses

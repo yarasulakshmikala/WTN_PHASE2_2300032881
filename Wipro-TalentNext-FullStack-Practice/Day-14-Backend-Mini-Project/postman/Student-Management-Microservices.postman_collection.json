@@ -1,0 +1,171 @@
+{
+  "info": {
+    "_postman_id": "4c1617b0-2cc4-45de-9a4f-5e71cf9c2a30",
+    "name": "Student Management Microservices",
+    "description": "Backend API workflows through the API Gateway. Create a student and course first, then use their IDs for enrollment and marks. No live services are started by this collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Student Service",
+      "item": [
+        {
+          "name": "Create student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha.rao@example.test\",\n  \"department\": \"Computer Science\",\n  \"phone\": \"555-0101\",\n  \"dateOfBirth\": \"2002-05-14\"\n}" },
+            "url": "{{baseUrl}}/api/students",
+            "description": "Expected: 201 Created. Save response id as studentId."
+          }
+        },
+        {
+          "name": "List students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students" }
+        },
+        {
+          "name": "Search students",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students?name=Asha&department=Computer%20Science" }
+        },
+        {
+          "name": "Get student by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/students/{{studentId}}" }
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Asha Rao\",\n  \"email\": \"asha.rao@example.test\",\n  \"department\": \"Software Engineering\",\n  \"phone\": \"555-0102\",\n  \"dateOfBirth\": \"2002-05-14\"\n}" },
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Invalid student validation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\",\n  \"department\": \"\"\n}" },
+            "url": "{{baseUrl}}/api/students",
+            "description": "Expected: 400 with field validation errors."
+          }
+        },
+        {
+          "name": "Delete student",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/students/{{studentId}}", "description": "Expected: 204 No Content." }
+        }
+      ]
+    },
+    {
+      "name": "Course Service",
+      "item": [
+        {
+          "name": "Create course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseName\": \"Distributed Systems\",\n  \"courseCode\": \"CS204\",\n  \"description\": \"Service-based backend development\",\n  \"credits\": 4\n}" },
+            "url": "{{baseUrl}}/api/courses",
+            "description": "Expected: 201 Created. Save response id as courseId."
+          }
+        },
+        {
+          "name": "List courses",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/courses" }
+        },
+        {
+          "name": "Get course by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/{{courseId}}" }
+        },
+        {
+          "name": "Update course",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"courseName\": \"Distributed Systems\",\n  \"courseCode\": \"CS204\",\n  \"description\": \"Updated course description\",\n  \"credits\": 4\n}" },
+            "url": "{{baseUrl}}/api/courses/{{courseId}}"
+          }
+        },
+        {
+          "name": "Enroll student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}}\n}" },
+            "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments",
+            "description": "Requires the student to exist in Student Service. Expected: 201 Created."
+          }
+        },
+        {
+          "name": "List course enrollments",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/courses/{{courseId}}/enrollments" }
+        },
+        {
+          "name": "Delete course",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/courses/{{courseId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Marks Service",
+      "item": [
+        {
+          "name": "Record marks",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"subject\": \"Event-driven systems\",\n  \"marksObtained\": 92,\n  \"maximumMarks\": 100\n}" },
+            "url": "{{baseUrl}}/api/marks",
+            "description": "Requires both IDs to exist. Expected: 201 Created. Save id as markId."
+          }
+        },
+        {
+          "name": "Marks by student",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/student/{{studentId}}" }
+        },
+        {
+          "name": "Marks by course",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/course/{{courseId}}" }
+        },
+        {
+          "name": "Marks calculation summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/student/{{studentId}}/summary" }
+        },
+        {
+          "name": "Update marks",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": {{studentId}},\n  \"courseId\": {{courseId}},\n  \"subject\": \"Event-driven systems\",\n  \"marksObtained\": 95,\n  \"maximumMarks\": 100\n}" },
+            "url": "{{baseUrl}}/api/marks/{{markId}}"
+          }
+        },
+        {
+          "name": "Invalid marks validation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"studentId\": 0,\n  \"courseId\": 1,\n  \"subject\": \"\",\n  \"marksObtained\": 120,\n  \"maximumMarks\": 100\n}" },
+            "url": "{{baseUrl}}/api/marks",
+            "description": "Expected: request validation error (400)."
+          }
+        },
+        {
+          "name": "Delete marks",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/marks/{{markId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Health and gateway",
+      "item": [
+        { "name": "Student health", "request": { "method": "GET", "url": "http://localhost:8081/actuator/health" } },
+        { "name": "Course health", "request": { "method": "GET", "url": "http://localhost:8082/actuator/health" } },
+        { "name": "Marks health", "request": { "method": "GET", "url": "http://localhost:8083/actuator/health" } },
+        { "name": "Eureka dashboard", "request": { "method": "GET", "url": "http://localhost:8761" } },
+        { "name": "Gateway route - students", "request": { "method": "GET", "url": "{{baseUrl}}/api/students" } },
+        { "name": "Gateway unavailable example", "request": { "method": "GET", "url": "{{baseUrl}}/api/marks/course/999999", "description": "If a service is stopped, Gateway returns a structured 503; an unknown record from a healthy service returns 404." } }
+      ]
+    }
+  ]
+}

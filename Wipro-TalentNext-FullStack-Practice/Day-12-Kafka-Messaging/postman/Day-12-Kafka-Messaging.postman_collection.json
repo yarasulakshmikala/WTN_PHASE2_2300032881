@@ -1,0 +1,73 @@
+{
+  "info": {
+    "_postman_id": "e472c432-9747-4e8d-a5a2-f273a947d9b8",
+    "name": "Wipro TalentNext - Day 12 Kafka Messaging",
+    "description": "Order and notification APIs. Create an order, then poll the notification endpoints while the Kafka consumer processes the event asynchronously.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "orderBaseUrl", "value": "http://localhost:8081" },
+    { "key": "notificationBaseUrl", "value": "http://localhost:8082" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Order Service",
+      "item": [
+        {
+          "name": "Create order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Avery Johnson\",\n  \"productName\": \"Wireless Headphones\",\n  \"quantity\": 2,\n  \"price\": 79.95\n}"
+            },
+            "url": "{{orderBaseUrl}}/api/orders"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Order created', function () { pm.response.to.have.status(201); });",
+                  "if (pm.response.code === 201) { pm.collectionVariables.set('orderId', pm.response.json().orderId); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Retrieve orders",
+          "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders" }
+        },
+        {
+          "name": "Retrieve order by ID",
+          "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/{{orderId}}" }
+        },
+        {
+          "name": "Order health",
+          "request": { "method": "GET", "url": "{{orderBaseUrl}}/api/orders/health" }
+        }
+      ]
+    },
+    {
+      "name": "Notification Service (run after Create order)",
+      "item": [
+        {
+          "name": "Retrieve notifications",
+          "request": { "method": "GET", "url": "{{notificationBaseUrl}}/api/notifications" }
+        },
+        {
+          "name": "Retrieve notification by order ID",
+          "request": { "method": "GET", "url": "{{notificationBaseUrl}}/api/notifications/{{orderId}}" }
+        },
+        {
+          "name": "Notification health",
+          "request": { "method": "GET", "url": "{{notificationBaseUrl}}/api/notifications/health" }
+        }
+      ]
+    }
+  ]
+}

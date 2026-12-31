@@ -1,0 +1,57 @@
+{
+  "info": {
+    "_postman_id": "20ecb2a1-0ef6-48f5-9543-cdc066db4892",
+    "name": "Wipro TalentNext - Day 13 GenAI Integration",
+    "description": "Chat completion examples. Configure the AI provider API key in the shell environment before sending chat, summarize, or explain requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "conversationId", "value": "talentnext-demo" }
+  ],
+  "item": [
+    {
+      "name": "Chat",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"prompt\": \"Explain dependency injection in Spring with a short example.\",\n  \"conversationId\": \"{{conversationId}}\"\n}" },
+        "url": "{{baseUrl}}/api/ai/chat"
+      }
+    },
+    {
+      "name": "Summarize",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"text\": \"Spring Boot configures application components based on the dependencies available on the classpath and the application's settings. Developers can override these defaults with explicit configuration.\"\n}" },
+        "url": "{{baseUrl}}/api/ai/summarize"
+      }
+    },
+    {
+      "name": "Explain",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"topic\": \"How a Java HashMap handles collisions\"\n}" },
+        "url": "{{baseUrl}}/api/ai/explain"
+      }
+    },
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/ai/health" }
+    },
+    {
+      "name": "Configuration status (never returns the API key)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/ai/config-status" }
+    },
+    {
+      "name": "Chat history",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/ai/history" }
+    },
+    {
+      "name": "Clear chat history",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/ai/history" }
+    }
+  ]
+}

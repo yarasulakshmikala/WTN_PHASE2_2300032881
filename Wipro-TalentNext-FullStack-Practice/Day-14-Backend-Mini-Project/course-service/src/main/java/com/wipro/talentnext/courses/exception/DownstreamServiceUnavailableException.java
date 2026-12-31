@@ -1,0 +1,5 @@
+package com.wipro.talentnext.courses.exception;
+
+public class DownstreamServiceUnavailableException extends RuntimeException {
+    public DownstreamServiceUnavailableException(String message, Throwable cause) { super(message, cause); }
+}
